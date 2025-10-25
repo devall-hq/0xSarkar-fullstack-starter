@@ -1,0 +1,286 @@
+{
+  "$schema": "https://dev-all.com/schema.json",
+  "description": "Monorepo managed with pnpm containing two Vite frontends (apps/frontend on port 5173 and apps/admin on port 5174), a TypeScript backend (apps/backend) running via tsx watch, and shared libraries compiled with tsc in watch mode. DevAll coordinates concurrent dev servers and TypeScript watchers, while builds are executed via workspace and root scripts.",
+  "dashboard": {
+    "port": 7777,
+    "websocketPort": 9082,
+    "openBrowser": true,
+    "projectName": "fullstack-starter",
+    "emoji": "🚀",
+    "description": "Vite frontends, TS backend, and shared packages in a pnpm monorepo"
+  },
+  "services": [
+    {
+      "id": "frontend",
+      "name": "Frontend Dev Server",
+      "command": "npm",
+      "args": [
+        "run",
+        "dev"
+      ],
+      "cwd": "apps/frontend",
+      "port": 5173,
+      "autostart": true,
+      "stealPort": true,
+      "icon": "Layout",
+      "color": "#38bdf8"
+    },
+    {
+      "id": "admin",
+      "name": "Admin Dev Server",
+      "command": "npm",
+      "args": [
+        "run",
+        "dev"
+      ],
+      "cwd": "apps/admin",
+      "port": 5174,
+      "autostart": false,
+      "secondary": true,
+      "stealPort": true,
+      "icon": "Layout",
+      "color": "#f97316"
+    },
+    {
+      "id": "backend",
+      "name": "Backend API (Dev)",
+      "command": "npm",
+      "args": [
+        "run",
+        "dev"
+      ],
+      "cwd": "apps/backend",
+      "autostart": true,
+      "icon": "Server",
+      "color": "#22c55e"
+    },
+    {
+      "id": "shared-api-watch",
+      "name": "Shared API Types (watch)",
+      "command": "npm",
+      "args": [
+        "run",
+        "dev"
+      ],
+      "cwd": "packages/shared-api",
+      "secondary": true,
+      "icon": "Package",
+      "color": "#a78bfa"
+    },
+    {
+      "id": "shared-schemas-watch",
+      "name": "Shared Schemas (watch)",
+      "command": "npm",
+      "args": [
+        "run",
+        "dev"
+      ],
+      "cwd": "packages/shared-schemas",
+      "secondary": true,
+      "icon": "Package",
+      "color": "#f472b6"
+    }
+  ],
+  "commands": [
+    {
+      "id": "root-build",
+      "name": "Root: build",
+      "description": "Build all packages and apps recursively across the monorepo.",
+      "command": "npm",
+      "args": [
+        "run",
+        "build"
+      ],
+      "icon": "Package"
+    },
+    {
+      "id": "root-build-backend",
+      "name": "Root: build backend",
+      "description": "Build only the backend workspace via root script.",
+      "command": "npm",
+      "args": [
+        "run",
+        "build:backend"
+      ],
+      "icon": "Package"
+    },
+    {
+      "id": "root-build-frontend",
+      "name": "Root: build frontend",
+      "description": "Build only the frontend workspace via root script.",
+      "command": "npm",
+      "args": [
+        "run",
+        "build:frontend"
+      ],
+      "icon": "Package"
+    },
+    {
+      "id": "root-lint",
+      "name": "Root: lint",
+      "description": "Run ESLint across the repository.",
+      "command": "npm",
+      "args": [
+        "run",
+        "lint"
+      ],
+      "icon": "CheckCircle"
+    },
+    {
+      "id": "frontend-build",
+      "name": "Frontend: build",
+      "description": "Build the frontend app with Vite and TypeScript.",
+      "command": "npm",
+      "args": [
+        "run",
+        "build"
+      ],
+      "cwd": "apps/frontend",
+      "icon": "Package"
+    },
+    {
+      "id": "frontend-test",
+      "name": "Frontend: test",
+      "description": "Run Vitest for the frontend app.",
+      "command": "npm",
+      "args": [
+        "run",
+        "test"
+      ],
+      "cwd": "apps/frontend",
+      "icon": "TestTube"
+    },
+    {
+      "id": "frontend-lint",
+      "name": "Frontend: lint",
+      "description": "Run ESLint on the frontend app.",
+      "command": "npm",
+      "args": [
+        "run",
+        "lint"
+      ],
+      "cwd": "apps/frontend",
+      "icon": "CheckCircle"
+    },
+    {
+      "id": "admin-build",
+      "name": "Admin: build",
+      "description": "Build the admin app with Vite and TypeScript.",
+      "command": "npm",
+      "args": [
+        "run",
+        "build"
+      ],
+      "cwd": "apps/admin",
+      "icon": "Package"
+    },
+    {
+      "id": "admin-test",
+      "name": "Admin: test",
+      "description": "Run Vitest for the admin app.",
+      "command": "npm",
+      "args": [
+        "run",
+        "test"
+      ],
+      "cwd": "apps/admin",
+      "icon": "TestTube"
+    },
+    {
+      "id": "admin-lint",
+      "name": "Admin: lint",
+      "description": "Run ESLint on the admin app.",
+      "command": "npm",
+      "args": [
+        "run",
+        "lint"
+      ],
+      "cwd": "apps/admin",
+      "icon": "CheckCircle"
+    },
+    {
+      "id": "backend-build",
+      "name": "Backend: build",
+      "description": "Run the backend build (clean + tsc).",
+      "command": "npm",
+      "args": [
+        "run",
+        "build"
+      ],
+      "cwd": "apps/backend",
+      "icon": "Package"
+    },
+    {
+      "id": "backend-build-ts",
+      "name": "Backend: build (ts)",
+      "description": "Compile backend TypeScript only (tsc).",
+      "command": "npm",
+      "args": [
+        "run",
+        "build:ts"
+      ],
+      "cwd": "apps/backend",
+      "icon": "Package"
+    },
+    {
+      "id": "backend-lint",
+      "name": "Backend: lint",
+      "description": "Run ESLint on the backend.",
+      "command": "npm",
+      "args": [
+        "run",
+        "lint"
+      ],
+      "cwd": "apps/backend",
+      "icon": "CheckCircle"
+    },
+    {
+      "id": "shared-api-build",
+      "name": "Shared API: build",
+      "description": "Build the shared API package (clean + tsc).",
+      "command": "npm",
+      "args": [
+        "run",
+        "build"
+      ],
+      "cwd": "packages/shared-api",
+      "icon": "Package"
+    },
+    {
+      "id": "shared-api-lint",
+      "name": "Shared API: lint",
+      "description": "Run ESLint on the shared API package.",
+      "command": "npm",
+      "args": [
+        "run",
+        "lint"
+      ],
+      "cwd": "packages/shared-api",
+      "icon": "CheckCircle"
+    },
+    {
+      "id": "shared-schemas-build",
+      "name": "Shared Schemas: build",
+      "description": "Build the shared schemas package (clean + tsc).",
+      "command": "npm",
+      "args": [
+        "run",
+        "build"
+      ],
+      "cwd": "packages/shared-schemas",
+      "icon": "Package"
+    },
+    {
+      "id": "shared-schemas-lint",
+      "name": "Shared Schemas: lint",
+      "description": "Run ESLint on the shared schemas package.",
+      "command": "npm",
+      "args": [
+        "run",
+        "lint"
+      ],
+      "cwd": "packages/shared-schemas",
+      "icon": "CheckCircle"
+    }
+  ]
+}
